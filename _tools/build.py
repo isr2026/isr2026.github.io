@@ -2858,17 +2858,41 @@ f"""
 # Yoji Yamada appears twice with different affiliations - Nagoya University on
 # the Advisory Council, Tokai Innovation Institute as an Associate Editor.
 # That is how the file has it; raised with the General Chair 2026-11-13.
+#
+# UPDATED 2026-11-30, from the General Chair. He reported affiliation changes
+# for three Advisory Council members and gave the new wording, applied here
+# verbatim except as noted:
+#   - Hajime Asama: The University of Tokyo -> Waseda University. His line read
+#     "Waseda University, Japan, Japan"; the duplicated country was dropped.
+#   - Toshihiro Fujita: NECA -> SANKEN, The University of Osaka.
+#   - Thomas Bömer: same institution, his wording - "DGUV IFA, Institute for
+#     Occupational Safety and Health of the German Social Accident Insurance".
+#     Previously "IFA - Institute ... (DGUV)". His Associate Editor line still
+#     reads "DGUV / IFA, Germany", which is the same body abbreviated; the
+#     General Chair named only the Advisory Council, so it was left alone.
+# Added at the same request: Local Arrangement Co-Chairs Chihiro Nakagawa and
+# Tetsuo Tsujioka, both Osaka Metropolitan University.
+#
+# NOT ACTED ON, raised with the General Chair 2026-11-30. The list he sent has
+# seven Advisory Council members; ours has eight, and two lines differ from his
+# beyond the three changes he named:
+#   - Yoji Yamada (Nagoya University) is absent from his list. He wrote only of
+#     affiliation changes, not of anyone leaving, so Yamada was kept. If the
+#     Council really is down to seven, delete that line.
+#   - Toshio Fukuda reads "Nagoya University, Japan" in his list and "Nagoya
+#     University, Waseda University, Japan" here, from 3_2_Committee_v3.docx.
+#     Kept as the committee file has it.
 
 ADVISORY = [
     ("Toshio Fukuda",          "Nagoya University, Waseda University, Japan"),
     ("Tatsuo Arai",            "The University of Electro-Communications, Japan"),
-    ("Hajime Asama",           "The University of Tokyo, Japan"),
+    ("Hajime Asama",           "Waseda University, Japan"),
     ("Yoji Yamada",            "Nagoya University, Japan"),
-    ("Toshihiro Fujita",       "Nippon Electric Control Equipment Industries Association (NECA), Japan"),
+    ("Toshihiro Fujita",       "SANKEN, The University of Osaka, Japan"),
     ("Jean-Christophe Blaise", "INRS, Institut National de Recherche et de Sécurité, France"),
     ("Damien Burlet-Vienney",  "IRSST, Institut de recherche Robert-Sauvé en santé et en sécurité du travail, Canada"),
-    ("Thomas Bömer",           "IFA &ndash; Institute for Occupational Safety and Health of the German Social "
-                               "Accident Insurance (DGUV), Germany"),
+    ("Thomas Bömer",           "DGUV IFA, Institute for Occupational Safety and Health of the German "
+                               "Social Accident Insurance, Germany"),
 ]
 
 COMMITTEE = [
@@ -2883,6 +2907,8 @@ COMMITTEE = [
     ("Award Chair",             [("Hiroki Murakami",     "IHI Corporation, Japan")]),
     ("Finance Chair",           [("Kenichi Ohara",       "Meijo University, Japan")]),
     ("Local Arrangement Chair", [("Tomohito Takubo",     "Osaka Metropolitan University, Japan")]),
+    ("Local Arrangement Co-Chairs", [("Chihiro Nakagawa",  "Osaka Metropolitan University, Japan"),
+                                 ("Tetsuo Tsujioka",     "Osaka Metropolitan University, Japan")]),
 ]
 
 ASSOCIATE_EDITORS = [
