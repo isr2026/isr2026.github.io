@@ -480,6 +480,22 @@ del { color: var(--muted); text-decoration: line-through; }
   font-weight: 700;
   letter-spacing: 0.04em;
 }
+.program-grid th .th-sub {
+  display: block;
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.program-grid .session-room {
+  display: block;
+  margin-top: 3px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 500;
+}
 .program-grid .slot-break {
   background: var(--light-bg);
   color: var(--muted);
