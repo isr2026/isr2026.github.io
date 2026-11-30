@@ -489,6 +489,9 @@ del { color: var(--muted); text-decoration: line-through; }
   letter-spacing: 0;
   text-transform: none;
 }
+/* A column heading that is one name broken over two lines: the second line
+   must look exactly like the first, so this sets nothing but the break. */
+.program-grid th .th-line { display: block; }
 .program-grid .session-room {
   display: block;
   margin-top: 3px;
