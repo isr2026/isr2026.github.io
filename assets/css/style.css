@@ -24,7 +24,19 @@
 
 * { box-sizing: border-box; }
 
-html { scroll-behavior: smooth; }
+/* Smooth scrolling is switched on by the footer script once the page has
+   loaded, not here. Set from the start it breaks every link that ends in a
+   #fragment: the browser animates the jump while the page is still loading,
+   then abandons it, and the visitor is left at the top of the page. */
+html { scroll-behavior: auto; }
+html.scroll-smooth { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) {
+  html.scroll-smooth { scroll-behavior: auto; }
+}
+
+/* The site header is sticky and 75px tall, so anything jumped to from a #link
+   has to leave room for it or it lands underneath and the heading is hidden. */
+:target { scroll-margin-top: 92px; }
 
 body {
   margin: 0;

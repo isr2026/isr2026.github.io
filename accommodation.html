@@ -277,6 +277,24 @@
         if (!e.target.closest('.nav-group')) closeAll(null);
       });
     })();
+
+    // Smooth scrolling for in-page links. It cannot simply be set in CSS: with
+    // it on, the browser animates the jump to a #fragment while the page is
+    // still loading, abandons the animation, and leaves the visitor at the top
+    // of the page - so a link, a bookmark or a shared URL ending in #something
+    // silently fails. So: land on the fragment first, with scrolling still
+    // instant, and only then turn smooth on for the links the visitor clicks.
+    // Without this block the anchors still work, they just jump.
+    (function () {
+      function on() {
+        var id = location.hash.length > 1 && decodeURIComponent(location.hash.slice(1));
+        var el = id && document.getElementById(id);
+        if (el) el.scrollIntoView();
+        document.documentElement.classList.add('scroll-smooth');
+      }
+      if (document.readyState === 'complete') on();
+      else window.addEventListener('load', on);
+    })();
   </script>
 </body>
 </html>

@@ -220,6 +220,24 @@ def foot():
         if (!e.target.closest('.nav-group')) closeAll(null);
       }});
     }})();
+
+    // Smooth scrolling for in-page links. It cannot simply be set in CSS: with
+    // it on, the browser animates the jump to a #fragment while the page is
+    // still loading, abandons the animation, and leaves the visitor at the top
+    // of the page - so a link, a bookmark or a shared URL ending in #something
+    // silently fails. So: land on the fragment first, with scrolling still
+    // instant, and only then turn smooth on for the links the visitor clicks.
+    // Without this block the anchors still work, they just jump.
+    (function () {{
+      function on() {{
+        var id = location.hash.length > 1 && decodeURIComponent(location.hash.slice(1));
+        var el = id && document.getElementById(id);
+        if (el) el.scrollIntoView();
+        document.documentElement.classList.add('scroll-smooth');
+      }}
+      if (document.readyState === 'complete') on();
+      else window.addEventListener('load', on);
+    }})();
   </script>
 </body>
 </html>
@@ -1834,6 +1852,18 @@ f"""
       sent for publication. It replaces conference_program_rooms_r6.xlsx and
       everything derived from it.
 
+      POSTER LINKS CHANGED 2026-12-01. The two poster cells used to link to
+      their PaperPlaza session anchors, like every other session name here.
+      Those anchors exist and still resolve, but PaperPlaza lists both poster
+      sessions with a chair and no papers, so the link led nowhere useful. They
+      now go to poster.html#poster-list, the 18-poster table the General Chair
+      sent, which is what the PaperPlaza link gives for every other row. If
+      PaperPlaza ever publishes the posters, there is no need to change back:
+      our own list carries the board numbers, which PaperPlaza would not.
+      The old targets, for the record:
+        Wed3WCH - ISR26_ContentListWeb_1.html#wed3wch
+        Thu4TCH - ISR26_ContentListWeb_2.html#thu4tch
+
       PaperPlaza was checked the same day and agrees with the workbook in
       full - session codes, session titles and times alike. Its page is
       stamped "Last updated on November 30, 2026", so the two sources have
@@ -1894,7 +1924,10 @@ f"""
           <strong>The detailed technical program is now published.</strong>
           <p>
             Paper titles, authors, abstracts and presentation times are on IEEE RAS PaperPlaza.
-            Every session name in the tables below links straight to it:
+            Every session name in the tables below links straight to it, except the two poster
+            sessions, which link to the
+            <a href="poster.html#poster-list">poster list on this site</a> because PaperPlaza does
+            not carry the posters:
             <a href="{PP}ISR26_ContentListWeb_1.html" target="_blank" rel="noopener noreferrer">Wednesday</a>,
             <a href="{PP}ISR26_ContentListWeb_2.html" target="_blank" rel="noopener noreferrer">Thursday</a>,
             <a href="{PP}ISR26_ContentListWeb_3.html" target="_blank" rel="noopener noreferrer">Friday</a>,
@@ -1917,7 +1950,9 @@ f"""
           <a href="venue.html">INTEX Osaka</a>. The welcome party, the conference lunch, the banquet and
           the award luncheon are at the <strong>Grand Prince Hotel Osaka Bay</strong>. Times are local
           (Japan Standard Time). Session names link to the papers in that session on
-          <a href="{PP}ISR26_ProgramAtAGlanceWeb.html" target="_blank" rel="noopener noreferrer">PaperPlaza</a>.
+          <a href="{PP}ISR26_ProgramAtAGlanceWeb.html" target="_blank" rel="noopener noreferrer">PaperPlaza</a>,
+          and the two poster sessions link to the
+          <a href="poster.html#poster-list">list of posters and board numbers</a>.
         </p>
       </div>
 
@@ -1950,7 +1985,7 @@ f"""
             </tr>
             <tr>
               <th scope="row">16:00&ndash;17:00</th>
-              <td><a target="_blank" rel="noopener noreferrer" href="{PP}ISR26_ContentListWeb_1.html#wed3wch">Poster Session 1</a>
+              <td><a href="poster.html#poster-list">Poster Session 1</a>
                   <span class="session-code">Wed3WCH</span></td>
               <td></td>
               <td></td>
@@ -2015,7 +2050,7 @@ f"""
             </tr>
             <tr>
               <th scope="row">15:20&ndash;16:20</th>
-              <td><a target="_blank" rel="noopener noreferrer" href="{PP}ISR26_ContentListWeb_2.html#thu4tch">Poster Session 2</a>
+              <td><a href="poster.html#poster-list">Poster Session 2</a>
                   <span class="session-code">Thu4TCH</span></td>
               <td></td>
               <td></td>
@@ -2108,8 +2143,9 @@ f"""
           <h3>Poster sessions</h3>
           <p>
             Two poster sessions are held in the Conference Hall, on December 2 and December 3.
-            See <a href="presentation.html">presentation guidelines</a> for poster size, and the
-            <a href="poster.html">poster page</a> for submission.
+            The <a href="poster.html#poster-list">poster list</a> gives every poster with the board
+            it goes on, and <a href="presentation.html">presentation guidelines</a> gives the
+            poster size.
           </p>
         </article>
         <article class="card">
