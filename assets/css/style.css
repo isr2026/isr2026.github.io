@@ -437,6 +437,27 @@ del { color: var(--muted); text-decoration: line-through; }
 .date-table td:first-child { font-weight: 700; color: var(--deep-blue); white-space: nowrap; }
 .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius-md); }
 
+/* Poster list: board number down the side, title and authors in one cell. The
+   number is what a presenter is scanning for, so it is set large and centred. */
+.poster-table th[scope="row"] {
+  background: var(--white);
+  color: var(--deep-blue);
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: 0;
+  text-transform: none;
+  text-align: center;
+  width: 1%;
+  white-space: nowrap;
+}
+.poster-table .poster-title { font-weight: 700; color: var(--deep-blue); }
+.poster-table .poster-authors {
+  margin-top: 5px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
 /* Registration fees: category rows down the side, fee stages across the top. */
 .fee-table th[scope="row"] {
   background: var(--white);
